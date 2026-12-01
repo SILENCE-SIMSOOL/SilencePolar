@@ -21,6 +21,6 @@
 7. Minecraft may crash on the first launch. If the game crashes, please try launching it again. If the issue persists, please contact us.
 
 ## How to Download
-You can download [Here](https://github.com/SILENCE-SIMSOOL/SilencePolar/releases/download/3.4.9/SilencePolar-3.4.9.zip)!
+You can download [Here](https://github.com/SILENCE-SIMSOOL/SilencePolar/releases/tag/3.4.11)!
 
 > To switch back to the original server, click **Polar Server**, stop the local server, and restart Minecraft.
