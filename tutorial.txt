@@ -1,0 +1,19 @@
+[English]
+1. Run Polar-Manager.exe.
+2. On first launch, click Install (open your target mods folder and confirm) and Local Server.
+3. Click Start Server, wait until the server finishes starting, then launch the game.
+
+[한국어]
+1. Polar-Manager.exe 파일을 실행합니다.
+2. 최초 실행 시 Install(설치할 mods 폴더에 들어가서 확인)과 Local Server 버튼을 누릅니다.
+3. Start Server를 누르고 서버 실행이 완료되면 게임을 시작합니다.
+
+[中文]
+1. 运行 Polar-Manager.exe。
+2. 首次运行时点击 Install（进入目标 mods 文件夹并确认）和 Local Server 按钮。
+3. 点击 Start Server，等待服务器启动完成后再启动游戏。
+
+[日本語]
+1. Polar-Manager.exe を実行します。
+2. 初回起動時に Install（導入先の mods フォルダを開いて確定）と Local Server ボタンを押します。
+3. Start Server を押し、サーバーの起動が完了してからゲームを起動します。

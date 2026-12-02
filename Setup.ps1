@@ -114,15 +114,14 @@ function Install-Worlds([string]$World) {
 	New-Item -ItemType Directory -Path $World -Force | Out-Null
 	foreach ($file in @(Get-ChildItem -LiteralPath $source -Filter '*.dat' -File)) {
 		$target = Join-Path $World $file.Name
-		if ((Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $file.FullName).Hash -eq (Get-FileHash -LiteralPath $target).Hash) { continue }
 		Backup-File $target
 		Copy-Item -LiteralPath $file.FullName -Destination $target -Force
 	}
 }
 
 function Install-Loader([string]$Launch) {
-	$configuration = Get-Content -LiteralPath (Join-Path $server 'config.json') -Raw | ConvertFrom-Json
-	$profile = Get-Content -LiteralPath (Join-Path $server 'startup-profile.private.json') -Raw | ConvertFrom-Json
+	$configuration = Get-Content -LiteralPath (Join-Path $server 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+	$profile = Get-Content -LiteralPath (Join-Path $server 'startup-profile.private.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 	if ($profile.loader_fields.Count -lt 9 -or $profile.loader_fields[2] -ne '3.4.11' -or $profile.loader_fields[8] -ne 'release') { throw '3.4.11용 서버 시작 설정이 올바르지 않습니다.' }
 	Add-Type -AssemblyName System.IO.Compression.FileSystem
 	$source = Join-Path $server 'PolarFabricLoader.jar'
@@ -137,17 +136,13 @@ function Install-Loader([string]$Launch) {
 	$loaderHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
 	New-Item -ItemType Directory -Path $Launch -Force | Out-Null
 	$target = Join-Path $Launch 'PolarFabricLoader.jar'
-	if (-not (Test-Path -LiteralPath $target) -or (Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $target).Hash) {
-		Backup-File $target
-		Copy-Item -LiteralPath $source -Destination $target -Force
-	}
+	Backup-File $target
+	Copy-Item -LiteralPath $source -Destination $target -Force
 	$loaderCache = Join-Path $Launch 'loader'
 	New-Item -ItemType Directory -Path $loaderCache -Force | Out-Null
 	$cachedLoader = Join-Path $loaderCache ('PolarFabricLoader-' + $loaderHash.Substring(0, 16) + '.jar')
-	if (-not (Test-Path -LiteralPath $cachedLoader) -or (Get-FileHash -LiteralPath $cachedLoader).Hash -ine $loaderHash) {
-		Backup-File $cachedLoader
-		Copy-Item -LiteralPath $source -Destination $cachedLoader -Force
-	}
+	Backup-File $cachedLoader
+	Copy-Item -LiteralPath $source -Destination $cachedLoader -Force
 	$current = Join-Path $loaderCache 'current'
 	Backup-File $current
 	[IO.File]::WriteAllText($current, ([string]$manifest.version + "`n" + $loaderHash + "`n" + [string]$manifest.seq), [Text.UTF8Encoding]::new($false))
@@ -156,10 +151,8 @@ function Install-Loader([string]$Launch) {
 	$clientSource = Join-Path $server 'PolarClient.jar'
 	$clientHash = (Get-FileHash -LiteralPath $clientSource -Algorithm SHA256).Hash.ToLowerInvariant()
 	$clientTarget = Join-Path $clientCache ('PolarClient-' + $clientHash + '.jar')
-	if (-not (Test-Path -LiteralPath $clientTarget) -or (Get-FileHash -LiteralPath $clientTarget).Hash -ne (Get-FileHash -LiteralPath $clientSource).Hash) {
-		Backup-File $clientTarget
-		Copy-Item -LiteralPath $clientSource -Destination $clientTarget -Force
-	}
+	Backup-File $clientTarget
+	Copy-Item -LiteralPath $clientSource -Destination $clientTarget -Force
 	foreach ($item in @(@('fabric-loader.version', [string]$manifest.version), @('channel.txt', [string]$profile.loader_fields[8]))) {
 		$path = Join-Path $Launch $item[0]
 		Backup-File $path
@@ -227,8 +220,10 @@ try {
 	}
 	Initialize-LocalCertificate (Join-Path $javaHome 'bin\java.exe')
 	Install-Certificate (Join-Path $javaHome 'bin\keytool.exe') (Join-Path $javaHome 'lib\security\cacerts')
-	Install-Loader (Join-Path $UserData '.minecraft\PolarClient\launch')
-	Install-Worlds (Join-Path $UserData '.minecraft\PolarClient\world')
+	$polarClientRoot = Join-Path $env:APPDATA '.minecraft\PolarClient'
+	New-Item -ItemType Directory -Path $polarClientRoot -Force | Out-Null
+	Install-Loader (Join-Path $polarClientRoot 'launch')
+	Install-Worlds (Join-Path $polarClientRoot 'world')
 	Install-Mod $modsFolder
 	Set-HostsEntry (Join-Path $env:SystemRoot 'System32\drivers\etc\hosts')
 	Clear-DnsClientCache
