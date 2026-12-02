@@ -8,15 +8,16 @@
   "diagnostic_only": true,
   "bridge_key": "ff3195cc60d4e52a93620ead94a1a6f221c97d90a27a9eaab486093500000000",
   "loader_fields": [
-    "QjLBydXHLBt2JfNoN1FVwA==",
-    "8ef2b0fe220ce1483f7af19c27b7ada6b4984e4c4bd2188a2010717a32e4366b",
-    "3.4.9",
+    "8Pt+wQqlq51q7VlA/qs9gg==",
+    "bef79f7fc8077a0efba8c04f521b30cc2ad9415cedd5945e660dab78db74a7b4",
+    "3.4.11",
     "plus",
-    "681ccd909e4937be81e3733ee1033f922c743088aa11610366af7536e81a480a",
-    "ESis3dFNndjTI1CVJ9Kg08eLtzndK6/eFFDFm6bJ2xrA=:0e6a35f12c994ea6b7cecc577f34a439b8610df4217c2e2cfe1c998d9e326f1c",
-    "HV0dmCej1zjFTWj5BRKrIA==",
+    "74bdb781583d5bffee94ff94e9de6492e6603dceb15aa49812db28c4550e2dee",
+    "E34nnQzE0B4mMEoTp+5JDJGklnzfgtteHM7hjjUIWqL0=:5a81240b66d0060ab02c313595911fce61de00c911e433be22e208a78d1fd999",
+    "8tOT72I2u3b/Zy9kCDX2NQ==",
     "",
-    "release"
+    "release",
+    "\u516d\u56db\u5929\u5b89\u95e8\u4e8b\u4ef6"
   ],
   "client_salt": "323933643761356464393662333032336461396364653337",
   "client_fields": [
