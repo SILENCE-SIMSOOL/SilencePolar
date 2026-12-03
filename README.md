@@ -1,4 +1,4 @@
-# SilencePolar 3.4.9 (Minecraft 26.2 Fabric)
+# SilencePolar 3.4.11 (Minecraft 26.2 Fabric)
 
 <img width="895" height="280" alt="image" src="https://github.com/user-attachments/assets/e686bbf5-cd2f-4211-a70f-3fcbf20baf91" />
 
